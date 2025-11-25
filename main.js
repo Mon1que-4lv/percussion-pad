@@ -1,29 +1,18 @@
-/*
-function tocaSom (idElementoAudio) {
-    document.querySelector(idElementoAudio).play();
+// try and catch
+async function fetchDadosTeclas() {
+    try {
+        const resposta = await fetch('teclas.json');
+        const dados = await resposta.json();
+
+        //throw new Error("Erro forçado para teste");
+        return dados;
+    } catch (erro) {
+        console.error('Erro ao buscar dados das teclas:', erro);
+        return [];
+    }
 }
 
-
-const listaDeTeclas = document.querySelectorAll('.tecla');
-
-
-let contador = 0;
-
-while (contador < listaDeTeclas.length) {
-    const tecla = listaDeTeclas[contador];
-    const instrumento = tecla.classList[1];
-
-    listaDeTeclas[contador].classList[1] 
-    const idAudio = `#som_${instrumento}`;
-
-    tecla.onclick = function() {
-        tocaSom(idAudio);
-    };
-    contador = contador + 1;
-}*/
-
-
-function tocaSom (seletorAudio) {
+function tocaSom(seletorAudio) {
     const elemento = document.querySelector(seletorAudio);
     
     if (elemento && elemento.localName === 'audio') {
@@ -33,30 +22,71 @@ function tocaSom (seletorAudio) {
     }
 }
 
-/*referencia*/
-const listaDeTeclas = document.querySelectorAll('.tecla');
 
-/*indice = 0*/ 
-let contador = 0;
+///new code
+function criarTeclas (dadosTeclas) {
+    const sectionTeclado = document.querySelector('.teclado');
+    const body = document.body;
 
-for (let contador = 0; contador < listaDeTeclas.length; contador++) {
 
-    const tecla = listaDeTeclas[contador];
-    const instrumento = tecla.classList[1];
-    const idAudio = `#som_${instrumento}`;//template string
+    // if para vlidar se o sectionTeclado existe
+    // verificar se ha dados (dadosteclas)
+    if (sectionTeclado === null || !dadosTeclas || !dadosTeclas.length) {
+        console.log('Seção do teclado não encontrada ou dados inválidos');
+        return;
+    } else {
+        console.log('Seção do teclado encontrada e dados válidos');
+    }
+
+    for (let contador = 0; contador < dadosTeclas.length; contador++) {
+        const tecla = dadosTeclas[contador];
+
+
+        const botao = document.createElement('button');
+        botao.className = `tecla ${tecla.classeCss}`;
+        botao.textContent = tecla.label;
+
+        const audio = document.createElement('audio');
+        audio.src = tecla.arquivoSom;
+        audio.id = tecla.idAudio;
+
     
-    tecla.onclick = function() {
-        tocaSom(idAudio);
-    };
+        
+        sectionTeclado.appendChild(botao);
+        body.appendChild(audio);
+        
+        const seletorAudio = `#${tecla.idAudio}`;
+        // botao.onclick = () => audio.play();
+        botao.onclick = function() {
+            tocaSom(seletorAudio);
+        }
 
-    //adiciona e remove a classe ativa no teclado
-    tecla.onkeydown = function(evento) {
-        if ( evento.code === 'Space' || evento.code === 'Enter')
-        tecla.classList.add('ativa');
+
+
+        //adiciona e remove a classe ativa no teclado
+        botao.onkeydown = function(evento) {
+            if ( evento.code === 'Space' || evento.code === 'Enter')
+            botao.classList.add('ativa');
+        }
+
+        botao.onkeyup = function() {
+            botao.classList.remove('ativa');
+        }
+
+
     }
-
-    tecla.onkeyup = function() {
-        tecla.classList.remove('ativa');
-    }
-
 }
+
+
+async function inicializa() {
+    if(document.readyState === 'loading') {
+        await new Promise( resolve => {
+            document.addEventListener('DOMContentLoaded', resolve);
+        });
+    }
+
+    const dadosTeclas = await fetchDadosTeclas();
+    criarTeclas(dadosTeclas);
+}
+
+inicializa();

@@ -1,0 +1,57 @@
+[
+  {
+    "label": "Pom",
+    "arquivoSom": "sounds/keyq.wav",
+    "classeCss": "tecla_pom",
+    "idAudio": "som_tecla_pom"
+  },
+  {
+    "label": "Clap",
+    "arquivoSom": "sounds/keyw.wav",
+    "classeCss": "tecla_clap",
+    "idAudio": "som_tecla_clap"
+  },
+  {
+    "label": "Tim",
+    "arquivoSom": "sounds/keye.wav",
+    "classeCss": "tecla_tim",
+    "idAudio": "som_tecla_tim"
+  },
+  {
+    "label": "Puff",
+    "arquivoSom": "sounds/keya.wav",
+    "classeCss": "tecla_puff",
+    "idAudio": "som_tecla_puff"
+  },
+  {
+    "label": "Splash",
+    "arquivoSom": "sounds/keys.wav",
+    "classeCss": "tecla_splash",
+    "idAudio": "som_tecla_splash"
+  },
+  {
+    "label": "Toim",
+    "arquivoSom": "sounds/keyd.wav",
+    "classeCss": "tecla_toim",
+    "idAudio": "som_tecla_toim"
+  },
+  {
+    "label": "Psh",
+    "arquivoSom": "sounds/keyz.wav",
+    "classeCss": "tecla_psh",
+    "idAudio": "som_tecla_psh"
+  },
+  {
+    "label": "Tic",
+    "arquivoSom": "sounds/keyx.wav",
+    "classeCss": "tecla_tic",
+    "idAudio": "som_tecla_tic"
+  },
+  {
+    "label": "Tom",
+    "arquivoSom": "sounds/keyc.wav",
+    "classeCss": "tecla_tom",
+    "idAudio": "som_tecla_tom"
+  }
+
+]
